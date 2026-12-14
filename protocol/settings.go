@@ -12,10 +12,11 @@ type Function string
 type Transducer string
 
 type VoltageConfig struct {
-	Range    float64
-	NPLC     float64
-	Delay    float64
-	AutoZero bool
+	Range     float64
+	NPLC      float64
+	Delay     float64
+	AutoZero  bool
+	AutoRange bool
 }
 
 const (
@@ -139,6 +140,7 @@ func (d *Agilent34972A) GetVoltageConfigs(channels []int) (map[int]VoltageConfig
 		"SENSe:VOLTage:DC:NPLC?",
 		"ROUTe:CHANnel:DELay?",
 		"SENSe:ZERO:AUTO?",
+		"RANGe:AUTO?",
 	}
 	results := make([][]float64, len(commands))
 
@@ -163,10 +165,11 @@ func (d *Agilent34972A) GetVoltageConfigs(channels []int) (map[int]VoltageConfig
 	configs := make(map[int]VoltageConfig, len(sorted))
 	for i, ch := range sorted {
 		configs[ch] = VoltageConfig{
-			Range:    results[0][i],
-			NPLC:     results[1][i],
-			Delay:    results[2][i],
-			AutoZero: results[3][i] == 1,
+			Range:     results[0][i],
+			NPLC:      results[1][i],
+			Delay:     results[2][i],
+			AutoZero:  results[3][i] == 1,
+			AutoRange: results[4][i] == 1,
 		}
 	}
 	return configs, nil
