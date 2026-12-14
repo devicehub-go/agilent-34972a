@@ -58,6 +58,6 @@ func TestReadChannels(t *testing.T) {
 	for ch, value := range readings {
 		fmt.Printf("Channel %d: %f\n", ch, value)
 	}
+	fmt.Println(mult.GetVoltageConfigs(channels))
 	fmt.Println("Time elapsed: ", time.Since(ini))
-
 }

@@ -140,7 +140,7 @@ func (d *Agilent34972A) GetVoltageConfigs(channels []int) (map[int]VoltageConfig
 		"SENSe:VOLTage:DC:NPLC?",
 		"ROUTe:CHANnel:DELay?",
 		"SENSe:ZERO:AUTO?",
-		"RANGe:AUTO?",
+		"SENSe:VOLTage:DC:RANGe:AUTO?",
 	}
 	results := make([][]float64, len(commands))
 
